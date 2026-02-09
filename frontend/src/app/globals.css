@@ -1,0 +1,129 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: #0A0A0A;
+  --foreground: #F5F5F5;
+  --red-glow: rgba(220, 38, 38, 0.3);
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #DC2626 #1A1A1A;
+}
+
+*::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+*::-webkit-scrollbar-track {
+  background: #0A0A0A;
+  border-radius: 8px;
+}
+
+*::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #DC2626 0%, #991B1B 100%);
+  border-radius: 8px;
+  border: 2px solid #0A0A0A;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #EF4444 0%, #DC2626 100%);
+}
+
+body {
+  @apply bg-brand-black text-gray-100;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  background-image:
+    radial-gradient(circle at 20% 20%, rgba(220, 38, 38, 0.08) 0%, transparent 60%),
+    radial-gradient(circle at 80% 80%, rgba(220, 38, 38, 0.08) 0%, transparent 60%);
+  background-attachment: fixed;
+}
+
+input, textarea, select {
+  @apply text-gray-100 border-brand-border placeholder-brand-gray bg-brand-card;
+  @apply focus:ring-2 focus:ring-brand-red/50 focus:border-brand-red;
+  @apply transition-all duration-300;
+  font-weight: 400;
+  letter-spacing: 0.01em;
+}
+
+button {
+  @apply transition-all duration-300;
+}
+
+.glass-effect {
+  background: rgba(26, 26, 26, 0.8);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(220, 38, 38, 0.1);
+}
+
+.red-glow {
+  box-shadow: 0 4px 24px rgba(220, 38, 38, 0.25), 0 0 1px rgba(220, 38, 38, 0.1);
+}
+
+.red-glow-strong {
+  box-shadow: 0 8px 32px rgba(220, 38, 38, 0.4), 0 0 2px rgba(220, 38, 38, 0.2);
+}
+
+.card-hover {
+  @apply hover:bg-brand-card-hover hover:border-brand-red;
+  transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.smooth-corners {
+  border-radius: 1.25rem;
+}
+
+.gradient-red {
+  background: linear-gradient(135deg, #DC2626 0%, #991B1B 100%);
+  box-shadow: 0 4px 16px rgba(220, 38, 38, 0.3);
+}
+
+.text-gradient-red {
+  background: linear-gradient(135deg, #EF4444 0%, #DC2626 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+}
+
+/* Premium Card Styles */
+.premium-card {
+  @apply bg-brand-card border-2 border-brand-border rounded-xl;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.5), 0 1px 2px rgba(0, 0, 0, 0.3);
+  transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.premium-card:hover {
+  @apply border-brand-red/50;
+  box-shadow: 0 8px 30px rgba(220, 38, 38, 0.15), 0 2px 8px rgba(0, 0, 0, 0.4);
+  transform: translateY(-2px);
+}
+
+/* Subtle animations */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fadeInUp {
+  animation: fadeInUp 0.6s ease-out;
+}
+
+/* Focus states */
+*:focus-visible {
+  outline: 2px solid #DC2626;
+  outline-offset: 2px;
+  border-radius: 4px;
+}
